@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админ-панель — школа Тридевятого</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D0C0A;--pn:#171512;--ln:rgba(243,238,228,.14);--tx:#F3EEE4;--mut:#A39D90;--gold:#F7B32B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 Manrope,sans-serif}
+a{color:inherit}.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(13,12,10,.95);border-bottom:1px solid var(--ln)}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#st{font-size:13px;color:var(--mut)}
+.wrap{max-width:1000px;margin:auto;padding:0 20px 80px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+button,.btn{font:600 13px Manrope,sans-serif;border:1px solid var(--ln);background:none;color:var(--tx);border-radius:6px;padding:.6rem 1rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--gold);color:var(--gold)}
+button.on{background:var(--gold);color:#0D0C0A;border-color:var(--gold)}
+button.pri{background:var(--gold);color:#0D0C0A;border-color:var(--gold)}button.pri:hover{background:#ffc552;color:#0D0C0A}
+button.danger{color:#ff8a7a}button.danger:hover{border-color:#ff8a7a;color:#ff8a7a}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
+.box h3{margin:0;font-size:17px}.bh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.bh h3{flex:1}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.f{display:grid;gap:4px;font-size:12px;color:var(--mut)}.f.w{grid-column:1/-1}
+input,select,textarea{width:100%;background:#0D0C0A;border:1px solid var(--ln);border-radius:6px;padding:.65rem .8rem;color:var(--tx);font:400 14px Manrope,sans-serif}
+textarea{resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chk{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}.chk input{width:auto}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+code{background:#0D0C0A;border:1px solid var(--ln);border-radius:4px;padding:1px 6px;font-size:12px}
+ol li{margin-bottom:6px}
+@media(max-width:700px){.grid,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><b>Админ-панель школы «Тридевятое»</b><div class="acts"><span id="st"></span><a class="btn" href="index.html">К сайту</a><button class="pri" id="dl">Скачать school-data.json</button></div></div>
+<div class="wrap"><div id="tabs"></div><div id="app"></div></div>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+<script>
+const KEY='tridevjatoe_school_preview';
+const DEF={"version": 1, "cats": [{"k": "post", "n": "Постпродакшн и VFX"}, {"k": "film", "n": "Кинопроизводство"}, {"k": "art", "n": "Арт и нейросети"}], "tabs": {"about": "О курсе", "week": "Ближайшие курсы"}, "teachers": [{"id": "olesya", "name": "Олеся Орзунова", "role": "художник", "bio": "", "photo": "", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}, {"id": "kissel", "name": "Анна Киссель", "role": "прозаик и драматург", "bio": "Журналист по образованию, много лет работала на телевидении, в кино — как продюсер и редактор.\nАвтор рассказов, публиковавшихся в журналах «Юность» и «Урал», а также в альманахах современной прозы, в том числе в сборнике Литературного института им. А. М. Горького. Её пьесы шли на IV Международном фестивале коротких пьес «Stories» в Санкт-Петербурге и входили в шорт-лист конкурса «Время драмы».\nУчастник мастерских АСПИР и резидент литературной резиденции в Переделкине, финалист конкурсов сценаристов «Потенциал» и «1/6 FEST».", "photo": "assets/teachers/kissel.jpg", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}, {"id": "denis", "name": "Денис Алатарцев", "role": "VFX и постпродакшн", "bio": "", "photo": "", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}, {"id": "anatoly", "name": "Анатолий Веретенников", "role": "нейросети", "bio": "", "photo": "", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}], "courses": [{"id": "c1", "cat": "post", "level": "Базовый", "date": "2027-01-12", "time": "", "title": "Постпродакшн и разбор киноляпов", "teacher": "denis", "note": "", "summary": "Смотрим фрагменты известных фильмов, разбираем склейки и графику и учимся замечать профессиональные ошибки.", "program": ["Монтажные склейки и ошибки непрерывности", "Графика и композитинг в кадре", "Разбор сцен из известных фильмов", "Практика: находим и исправляем огрехи"]}, {"id": "c2", "cat": "art", "level": "Продвинутый", "date": "2027-01-19", "time": "", "title": "Нейросети в кино и визуале", "teacher": "anatoly", "note": "", "summary": "Генерируем концепты, работаем с видео-ИИ и встраиваем нейросети в продакшн-пайплайн.", "program": ["Концепты и мудборды с помощью ИИ", "Видеогенерация и единый стиль", "Интеграция в пайплайн студии", "Проект: ИИ-пролог на 20 секунд"]}, {"id": "c3", "cat": "post", "level": "Мастер-класс", "date": "2027-01-24", "time": "", "title": "Светоэффекты и работа со светом", "teacher": "denis", "note": "", "summary": "Ставим киношный свет, работаем с цветом и атмосферой кадра и добавляем световые эффекты.", "program": ["Схемы света: от одного прибора до сцены", "Цвет и контраст в кадре", "Дым, лучи и блики в постпродакшне", "Практика: драматичный портрет"]}, {"id": "c4", "cat": "post", "level": "Продвинутый", "date": "2027-03-09", "time": "", "title": "Программист в киностудии", "teacher": "", "note": "Преподаватель уточняется", "summary": "Пишем инструменты для художников и автоматизируем рутину: скрипты для Maya, Houdini и Nuke, управление ассетами и версиями, отправка на рендер.", "program": ["Как устроен студийный пайплайн", "Python для Maya, Houdini и Nuke", "Автоматизация: импорт ассетов, версии, рендер", "Работа с командой художников и продюсеров", "Проект: готовый инструмент для VFX-команды"]}, {"id": "c5", "cat": "film", "level": "Продвинутый", "date": "2027-02-02", "time": "", "title": "Режиссура", "teacher": "", "note": "Преподаватель уточняется", "summary": "Работаем с кадром, мизансценой и темпоритмом и воплощаем авторский замысел.", "program": ["Режиссёрская экспликация", "Мизансцена и работа с камерой", "Темпоритм и монтажное мышление", "Проект: короткометражка"]}, {"id": "c6", "cat": "film", "level": "Базовый", "date": "2027-02-09", "time": "", "title": "Сценаристика", "teacher": "", "note": "Преподаватель уточняется", "summary": "Драматургия, сильные истории, живые диалоги и поэпизодники.", "program": ["Структура истории и герой", "Диалог и подтекст", "Поэпизодный план", "Проект: сценарий короткого метра"]}, {"id": "c7", "cat": "film", "level": "Базовый", "date": "2027-02-16", "time": "", "title": "Актёрское мастерство", "teacher": "", "note": "Преподаватель уточняется", "summary": "Работаем в кадре, раскрепощаемся, учимся быть органичными и слышать партнёра.", "program": ["Зажимы и органика", "Работа с партнёром", "Игра на камеру", "Практика: сцена на видео"]}, {"id": "c8", "cat": "film", "level": "Продвинутый", "date": "2027-02-23", "time": "", "title": "Продюсирование", "teacher": "", "note": "Преподаватель уточняется", "summary": "Запускаем проекты, считаем бюджеты, собираем команду и выводим продукт на рынок.", "program": ["Идея, питч и пакет проекта", "Бюджет и календарно-постановочный план", "Команда и подрядчики", "Дистрибуция и выход на рынок"]}, {"id": "c9", "cat": "art", "level": "Мастер-класс", "date": "2027-03-01", "time": "", "title": "Рисование: скетчинг и сториборды", "teacher": "olesya", "note": "", "summary": "Скетчинг, концепт-арт, раскадровки и работа с композицией.", "program": ["Быстрый скетч и силуэт", "Композиция кадра", "Раскадровка сцены", "Концепт-арт персонажа и локации"]}, {"id": "c10", "cat": "film", "level": "Базовый", "date": "2027-03-16", "time": "", "title": "От рассказа к сценарию", "teacher": "kissel", "note": "", "summary": "Превращаем прозу в экранную историю: учимся отбирать главное, строить сцены и диалоги, редактировать текст и оформлять заявку для сценарных конкурсов.", "program": ["Рассказ как основа: что переносится на экран, а что нет", "Сцена, герой и диалог вместо авторских описаний", "Редактура текста: взгляд редактора и продюсера", "Логлайн, синопсис и заявка для конкурсов и питчей", "Проект: сценарная заявка по собственному рассказу"]}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const ok=j=>!!j&&Array.isArray(j.courses)&&Array.isArray(j.teachers)&&Array.isArray(j.cats);
+let S,view='teachers';
+function norm(){S.tabs=Object.assign({about:'О курсе',week:'Ближайшие курсы'},S.tabs||{});
+ S.teachers.forEach(t=>{t.socials=Object.assign({tg:'',vk:'',yt:'',site:''},t.socials||{});['name','role','bio','photo'].forEach(k=>t[k]=t[k]||'')});
+ S.courses.forEach(c=>{c.program=Array.isArray(c.program)?c.program:[];['title','level','date','time','teacher','note','summary','cat'].forEach(k=>c[k]=c[k]||'')})}
+async function load(){
+ try{const o=localStorage.getItem(KEY);if(o){const p=JSON.parse(o);if(ok(p)){S=p;norm();return 'Загружен черновик из этого браузера'}}}catch(e){}
+ try{const r=await fetch('school-data.json',{cache:'no-store'});if(r.ok){const p=await r.json();if(ok(p)){S=p;norm();return 'Загружена опубликованная версия (school-data.json)'}}}catch(e){}
+ S=JSON.parse(JSON.stringify(DEF));norm();return 'Загружены данные по умолчанию'}
+const msg=t=>$('st').textContent=t;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));msg('Черновик сохранён в этом браузере · на сайте он виден только вам')}catch(e){msg('Не удалось сохранить черновик')}}
+function setPath(p,v){const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
+const f=(label,path,val,o={})=>`<label class="f ${o.w?'w':''}"><span>${label}</span>${o.area?`<textarea data-p="${path}" ${o.lines?'data-k="lines"':''} rows="${o.rows||3}">${esc(val)}</textarea>`:`<input type="${o.type||'text'}" data-p="${path}" value="${esc(val)}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>`}</label>`;
+const sel=(label,path,val,opts,o={})=>`<label class="f ${o.w?'w':''}"><span>${label}</span><select data-p="${path}">${opts.map(x=>`<option value="${esc(x.v)}"${x.v===val?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`;
+const tOpts=()=>S.teachers.map(t=>({v:t.id,n:t.name||'(без имени)'}));
+const used=id=>S.courses.filter(c=>c.teacher===id).length;
+
+function vTeachers(){const o=tOpts().map(x=>`<option value="${esc(x.v)}">${esc(x.n)}</option>`).join('');
+ return `<section class="box"><h3>Заменить преподавателя</h3><p class="hint">Все курсы выбранного преподавателя перейдут к новому: на сайте обновятся карточки, окна курсов и расписание в профилях.</p><div class="row"><label class="f"><span>Кого заменяем</span><select id="rpA">${o}</select></label><label class="f"><span>Кем заменяем</span><select id="rpB">${o}</select></label></div><label class="chk"><input type="checkbox" id="rpDel"> Удалить прежнего преподавателя из списка</label><button class="pri" data-act="replace">Заменить</button></section>`
+ +S.teachers.map((t,i)=>`<section class="box"><div class="bh"><h3>${esc(t.name||'Новый преподаватель')}</h3><span class="hint" style="margin:0">курсов: ${used(t.id)}</span><button class="danger" data-act="delT" data-i="${i}">Удалить</button></div><div class="grid">${f('Имя','teachers.'+i+'.name',t.name)}${f('Специализация','teachers.'+i+'.role',t.role)}${f('Фото (путь в репозитории или ссылка)','teachers.'+i+'.photo',t.photo,{ph:'assets/teachers/name.jpg',w:1})}${f('О преподавателе (кратко: опыт, проекты)','teachers.'+i+'.bio',t.bio,{area:1,w:1,rows:4})}${f('Telegram','teachers.'+i+'.socials.tg',t.socials.tg,{ph:'@username или ссылка'})}${f('ВКонтакте','teachers.'+i+'.socials.vk',t.socials.vk,{ph:'username или ссылка'})}${f('YouTube','teachers.'+i+'.socials.yt',t.socials.yt,{ph:'ссылка на канал'})}${f('Сайт','teachers.'+i+'.socials.site',t.socials.site,{ph:'ссылка'})}</div></section>`).join('')
+ +`<button class="pri" data-act="addT">+ Добавить преподавателя</button>`}
+function vCourses(){const co=S.cats.map(c=>({v:c.k,n:c.n})),to=[{v:'',n:'— не назначен —'}].concat(tOpts());
+ return `<div class="tools"><button class="pri" data-act="addC">+ Добавить курс</button><button data-act="sortC">Отсортировать по дате</button></div>`
+ +S.courses.map((c,i)=>`<section class="box"><div class="bh"><h3>${esc(c.title||'Новый курс')}</h3><button data-act="dupC" data-i="${i}">Дублировать</button><button class="danger" data-act="delC" data-i="${i}">Удалить</button></div><div class="grid">${f('Название','courses.'+i+'.title',c.title,{w:1})}${sel('Направление','courses.'+i+'.cat',c.cat,co)}${f('Уровень / формат','courses.'+i+'.level',c.level,{ph:'Базовый, Продвинутый, Мастер-класс'})}${f('Дата старта','courses.'+i+'.date',c.date,{type:'date'})}${f('Время (необязательно)','courses.'+i+'.time',c.time,{ph:'19:00'})}${sel('Преподаватель','courses.'+i+'.teacher',c.teacher,to)}${f('Подпись, если преподаватель не выбран','courses.'+i+'.note',c.note,{ph:'Преподаватель уточняется'})}${f('Краткое описание','courses.'+i+'.summary',c.summary,{area:1,w:1})}${f('Программа (один пункт на строку)','courses.'+i+'.program',c.program.join('\n'),{area:1,w:1,rows:5,lines:1})}</div></section>`).join('')}
+function vTabs(){return `<section class="box"><h3>Направления (фильтр над карточками)</h3><p class="hint">Порядок и названия кнопок-фильтров на странице курсов. «Все направления» добавляется автоматически.</p>`
+ +S.cats.map((c,i)=>`<div class="row" style="grid-template-columns:1fr auto;align-items:end">${f('Название','cats.'+i+'.n',c.n)}<button class="danger" data-act="delK" data-i="${i}">Удалить</button></div>`).join('')+`<button data-act="addK">+ Добавить направление</button></section>
+<section class="box"><h3>Вкладки в окне курса</h3><p class="hint">Названия вкладок, которые видит посетитель после нажатия «Подробнее».</p><div class="grid">${f('Первая вкладка','tabs.about',S.tabs.about)}${f('Вкладка с расписанием недели','tabs.week',S.tabs.week)}</div></section>`}
+function vPublish(){return `<section class="box"><h3>Как опубликовать изменения</h3><ol><li>Внесите правки во вкладках слева — они сохраняются автоматически как <b>черновик в этом браузере</b>. Открыв сайт в этом же браузере, вы увидите предпросмотр (с плашкой «Предпросмотр»).</li><li>Нажмите <b>«Скачать school-data.json»</b> вверху страницы.</li><li>Загрузите файл в репозиторий школы в ту же папку, где лежит <code>index.html</code>, заменив старый <code>school-data.json</code>, и сделайте commit.</li><li>Через 1–2 минуты GitHub Pages обновит сайт для всех посетителей.</li></ol><p class="hint">Эта страница сама ничего не публикует: изменить боевой сайт может только тот, у кого есть доступ к репозиторию. Поэтому отдельный пароль здесь не нужен.</p></section>
+<section class="box"><h3>Файл данных</h3><div class="tools"><button data-act="imp">Загрузить school-data.json из файла</button><button class="danger" data-act="reset">Сбросить черновик (вернуть опубликованную версию)</button></div></section>`}
+const V={teachers:['Преподаватели',vTeachers],courses:['Курсы',vCourses],tabs:['Вкладки',vTabs],publish:['Публикация',vPublish]};
+function render(){$('tabs').innerHTML=Object.entries(V).map(([k,[n]])=>`<button class="${k===view?'on':''}" data-v="${k}">${n}</button>`).join('');$('app').innerHTML=V[view][1]();}
+function build(){const c=JSON.parse(JSON.stringify(S));c.version=1;const tr=s=>String(s||'').trim();
+ c.cats.forEach(x=>{x.n=tr(x.n)});
+ c.teachers.forEach(t=>{['name','role','bio','photo'].forEach(k=>t[k]=tr(t[k]));Object.keys(t.socials).forEach(k=>t.socials[k]=tr(t.socials[k]))});
+ c.courses.forEach(x=>{['title','level','date','time','note','summary'].forEach(k=>x[k]=tr(x[k]));x.program=x.program.map(tr).filter(Boolean)});return c}
+function validate(c){const e=[];c.courses.forEach((x,i)=>{if(!x.title)e.push('Курс №'+(i+1)+': нет названия');if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date))e.push('Курс «'+(x.title||'№'+(i+1))+'»: не указана дата');if(!c.cats.some(k=>k.k===x.cat))e.push('Курс «'+x.title+'»: не выбрано направление')});c.teachers.forEach((t,i)=>{if(!t.name)e.push('Преподаватель №'+(i+1)+': нет имени')});return e}
+document.addEventListener('input',e=>{const el=e.target.closest('[data-p]');if(!el)return;setPath(el.dataset.p,el.dataset.k==='lines'?el.value.split('\n'):el.value);save()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-v],[data-act]');if(!el)return;
+ if(el.dataset.v){view=el.dataset.v;render();return}
+ const a=el.dataset.act,i=Number(el.dataset.i);
+ if(a==='addT'){S.teachers.push({id:uid('p'),name:'',role:'',bio:'',photo:'',socials:{tg:'',vk:'',yt:'',site:''}})}
+ else if(a==='delT'){const t=S.teachers[i],n=used(t.id);if(!confirm('Удалить преподавателя «'+(t.name||'без имени')+'»?'+(n?'\nУ '+n+' курс(ов) преподаватель станет «не назначен».':'')))return;S.courses.forEach(c=>{if(c.teacher===t.id){c.teacher='';c.note=c.note||'Преподаватель уточняется'}});S.teachers.splice(i,1)}
+ else if(a==='replace'){const A=$('rpA').value,B=$('rpB').value;if(!A||!B||A===B){alert('Выберите двух разных преподавателей.');return}const ta=S.teachers.find(t=>t.id===A),tb=S.teachers.find(t=>t.id===B);if(!confirm('Передать все курсы ('+used(A)+') от «'+ta.name+'» к «'+tb.name+'»?'))return;S.courses.forEach(c=>{if(c.teacher===A)c.teacher=B});if($('rpDel').checked)S.teachers=S.teachers.filter(t=>t.id!==A)}
+ else if(a==='addC'){S.courses.push({id:uid('c'),cat:(S.cats[0]||{}).k||'',level:'',date:'',time:'',title:'',teacher:'',note:'',summary:'',program:[]})}
+ else if(a==='dupC'){const c=JSON.parse(JSON.stringify(S.courses[i]));c.id=uid('c');c.title+=' (копия)';S.courses.splice(i+1,0,c)}
+ else if(a==='delC'){if(!confirm('Удалить курс «'+(S.courses[i].title||'без названия')+'»?'))return;S.courses.splice(i,1)}
+ else if(a==='sortC'){S.courses.sort((x,y)=>(x.date||'9').localeCompare(y.date||'9'))}
+ else if(a==='addK'){S.cats.push({k:uid('k'),n:'Новое направление'})}
+ else if(a==='delK'){const k=S.cats[i],n=S.courses.filter(c=>c.cat===k.k).length;if(n){alert('Нельзя удалить: в направлении «'+k.n+'» есть курсы ('+n+'). Сначала перенесите их в другое направление.');return}S.cats.splice(i,1)}
+ else if(a==='imp'){$('imp').click();return}
+ else if(a==='reset'){if(!confirm('Удалить черновик из этого браузера и вернуть опубликованную версию?'))return;try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}
+ save();render()});
+$('dl').onclick=()=>{const c=build(),er=validate(c);if(er.length&&!confirm('Есть незаполненные поля:\n\n'+er.join('\n')+'\n\nВсё равно скачать?'))return;const b=new Blob([JSON.stringify(c,null,1)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='school-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('imp').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const j=JSON.parse(await fl.text());if(!ok(j))throw 0;S=j;norm();save();render();msg('Файл загружен как черновик')}catch(x){alert('Не удалось прочитать файл: нужен school-data.json с полями cats, teachers и courses.')}e.target.value=''};
+load().then(m=>{msg(m);render()});
+</script>
+</body>
+</html>
